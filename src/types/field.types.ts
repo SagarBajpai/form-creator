@@ -1,0 +1,145 @@
+/** All supported field type discriminators */
+export type FieldType =
+  | "single_line_text"
+  | "multi_line_text"
+  | "number"
+  | "date"
+  | "single_select"
+  | "multi_select"
+  | "file_upload"
+  | "section_header"
+  | "calculation";
+
+/** Shared builder metadata for every field */
+export interface BaseField {
+  id: string;
+  label: string;
+  description?: string;
+  order: number;
+  required?: boolean;
+}
+
+export interface SelectOption {
+  id: string;
+  label: string;
+  value: string;
+}
+
+export interface SingleLineTextField extends BaseField {
+  type: "single_line_text";
+
+  placeholder?: string;
+  minLength?: number;
+  maxLength?: number;
+
+  prefix?: string;
+  suffix?: string;
+
+  defaultValue?: string;
+}
+
+export interface MultiLineTextField extends BaseField {
+  type: "multi_line_text";
+
+  placeholder?: string;
+  minLength?: number;
+  maxLength?: number;
+
+  rows?: number;
+
+  defaultValue?: string;
+}
+
+export interface NumberField extends BaseField {
+  type: "number";
+
+  min?: number;
+  max?: number;
+
+  decimalPlaces?: number;
+
+  prefix?: string;
+  suffix?: string;
+
+  defaultValue?: number;
+}
+
+export interface DateField extends BaseField {
+  type: "date";
+
+  minDate?: string;
+  maxDate?: string;
+
+  /**
+   * When enabled, automatically populates today's date
+   * when a new form instance is opened.
+   */
+  prefillToday?: boolean;
+
+  defaultValue?: string;
+}
+
+export interface SingleSelectField extends BaseField {
+  type: "single_select";
+
+  options: SelectOption[];
+
+  /**
+   * Assignment requirement:
+   * radio | dropdown | tiles
+   */
+  displayType: "radio" | "dropdown" | "tiles";
+
+  defaultValue?: string;
+}
+
+export interface MultiSelectField extends BaseField {
+  type: "multi_select";
+
+  options: SelectOption[];
+
+  minSelections?: number;
+  maxSelections?: number;
+
+  defaultValue?: string[];
+}
+
+export interface FileUploadField extends BaseField {
+  type: "file_upload";
+
+  /**
+   * Examples:
+   * [".pdf", ".jpg", ".png"]
+   */
+  allowedFileTypes: string[];
+
+  maxFiles?: number;
+}
+
+export interface SectionHeaderField extends BaseField {
+  type: "section_header";
+
+  size: "xs" | "small" | "medium" | "large" | "xl";
+}
+
+export interface CalculationField extends BaseField {
+  type: "calculation";
+
+  sourceFieldIds: string[];
+
+  aggregationType: "sum" | "average" | "minimum" | "maximum";
+
+  decimalPlaces?: number;
+}
+
+/** Discriminated union of all field definitions */
+export type Field =
+  | SingleLineTextField
+  | MultiLineTextField
+  | NumberField
+  | DateField
+  | SingleSelectField
+  | MultiSelectField
+  | FileUploadField
+  | SectionHeaderField
+  | CalculationField;
