@@ -1,0 +1,54 @@
+I am building a Form Builder application in React + TypeScript.
+
+Requirements:
+
+- Form templates contain multiple field definitions.
+- Support these field types:
+  - Single Line Text
+  - Multi Line Text
+  - Number
+  - Date
+  - Single Select
+  - Multi Select
+  - File Upload
+  - Section Header
+  - Calculation
+
+I want a strongly typed TypeScript domain model using discriminated unions.
+
+Please design:
+
+1. BaseField
+2. Individual field config types
+3. FieldType enum/union
+4. FormTemplate
+5. FormResponse
+
+Requirements:
+- No any
+- Extensible for future field types
+- Builder configuration separated from runtime values
+- Focus only on types, no React code
+
+---
+
+Review the previous domain model.
+
+Simplify it for a take-home assignment.
+
+Requirements:
+
+- Remove unnecessary generics.
+- Remove FieldTypeRegistry.
+- Remove formula-based calculations.
+- Keep discriminated unions.
+- Match the assignment specification exactly.
+- Optimize for readability and maintainability.
+
+---
+
+apply these changes
+
+---
+
+now, go ahead and apply the changes
