@@ -1,0 +1,22 @@
+<?xml version="1.0" standalone="no"?>
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="200"
+  height="200"
+  viewBox="0 0 200 200"
+  preserveAspectRatio="xMidYMid meet"
+>
+  <!-- Yellow Background -->
+  <rect width="200" height="200" fill="#EFE241" />
+
+  <!-- Black Logo -->
+  <g
+    transform="translate(0,200) scale(0.1,-0.1)"
+    fill="#000000"
+    stroke="none"
+  >
+    <path d="M580 1702 c-7 -3 -10 -236 -10 -673 l0 -669 145 0 145 0 0 673 0 672 -135 0 c-74 0 -139 -1 -145 -3z"/>
+    <path d="M1060 1094 l0 -167 49 5 c98 10 203 83 250 176 20 39 42 137 33 147 -3 3 -79 5 -169 5 l-163 0 0 -166z"/>
+    <path d="M977 759 l-77 -121 116 -139 116 -139 185 0 c176 0 185 1 171 18 -8 9 -106 126 -217 260 -112 133 -206 242 -209 242 -4 0 -42 -55 -85 -121z"/>
+  </g>
+</svg>
