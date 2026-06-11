@@ -28,3 +28,42 @@ npm run preview  # Preview production build
 ## Project Status
 
 This repository is under active development. Additional documentation covering architecture, design decisions, state management, testing strategy, and performance optimizations will be added as the project evolves.
+
+Builder Mode
+────────────
+
+Create Fields
+↓
+
+FormTemplate
+↓
+
+Save To localStorage
+
+Fill Mode
+─────────
+
+Load FormTemplate
+↓
+
+Render Fields
+↓
+
+Evaluate Conditions
+↓
+
+Compute Runtime State
+↓
+
+Validate
+↓
+
+Save FormResponse
+
+Responses
+─────────
+
+FormResponse[]
+↓
+
+Generate PDF
