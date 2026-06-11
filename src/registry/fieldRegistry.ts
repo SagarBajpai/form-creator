@@ -1,0 +1,23 @@
+import singleLineTextDefinition from "../fields/SingleLineText/definition";
+
+import type { Field, FieldType } from "../types/field.types";
+
+export interface FieldDefinition {
+  type: FieldType;
+
+  createDefaultField: () => Field;
+}
+
+export const fieldRegistry = {
+  single_line_text: singleLineTextDefinition,
+} satisfies Partial<Record<FieldType, FieldDefinition>>;
+
+export const getFieldDefinition = (type: FieldType): FieldDefinition => {
+  const definition = fieldRegistry[type];
+
+  if (!definition) {
+    throw new Error(`No field registered for type: ${type}`);
+  }
+
+  return definition;
+};

@@ -1,3 +1,5 @@
+import type { ConditionalSettings } from "./condition.types";
+
 /** All supported field type discriminators */
 export type FieldType =
   | "single_line_text"
@@ -17,6 +19,7 @@ export interface BaseField {
   description?: string;
   order: number;
   required?: boolean;
+  conditionalSettings?: ConditionalSettings;
 }
 
 export interface SelectOption {
