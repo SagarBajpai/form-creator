@@ -1,8 +1,8 @@
 // app/router/router.tsx
 
 import { createBrowserRouter } from "react-router-dom";
-import { TemplatesPage } from "../../pages/TemplatesPage/TemplatesPage";
-import { BuilderPage } from "../../pages/BuilderPage/BuilderPage";
+import TemplatesPage from "../../pages/TemplatesPage/TemplatesPage";
+import BuilderPage from "../../pages/BuilderPage/BuilderPage";
 import { FillPage } from "../../pages/FillPage/FillPage";
 import { ResponsesPage } from "../../pages/ResponsesPage/ResponsesPage";
 
