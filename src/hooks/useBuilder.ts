@@ -49,6 +49,20 @@ export const useBuilder = (initialFields?: Field[]) => {
     });
   };
 
+  const deleteField = (fieldId: string) => {
+    setFields((previousFields) => {
+      const updatedFields = previousFields.filter((field) => field.id !== fieldId);
+
+      return updatedFields;
+    });
+
+    const isSelectedField = selectedFieldId === fieldId;
+
+    if (isSelectedField) {
+      setSelectedFieldId(null);
+    }
+  };
+
   return {
     fields,
 
@@ -56,7 +70,7 @@ export const useBuilder = (initialFields?: Field[]) => {
     selectedField,
 
     addField,
-
+    deleteField,
     updateFieldLabel,
 
     setSelectedFieldId,
