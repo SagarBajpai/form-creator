@@ -1,3 +1,82 @@
-export const TemplatesPage = () => {
-  return <div>TemplatesPage</div>;
+import { nanoid } from "nanoid";
+import { useNavigate } from "react-router-dom";
+import type { FormTemplate } from "../../types/template.types";
+import { useTemplates } from "../../hooks/useTemplates";
+
+const TemplatesPage = () => {
+  const navigate = useNavigate();
+
+  const { templates, createTemplate, deleteTemplate } = useTemplates();
+
+  const handleCreateTemplate = () => {
+    const templateId = nanoid();
+
+    const template: FormTemplate = {
+      id: templateId,
+      title: "Untitled Form",
+      fields: [],
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+
+    createTemplate(template);
+
+    navigate(`/templates/${templateId}/builder`);
+  };
+
+  return (
+    <div className="mx-auto max-w-6xl p-6">
+      <div className="mb-8 flex items-center justify-between">
+        <h1 className="text-3xl font-bold">Templates</h1>
+
+        <button
+          type="button"
+          onClick={handleCreateTemplate}
+          className="rounded-md bg-black px-4 py-2 text-white"
+        >
+          New Template
+        </button>
+      </div>
+
+      {templates.length === 0 ? (
+        <div className="rounded-lg border border-dashed p-12 text-center">
+          No templates created yet
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {templates.map((template) => (
+            <div key={template.id} className="rounded-lg border p-4">
+              <h2 className="text-lg font-semibold">{template.title}</h2>
+
+              <p className="mt-2 text-sm text-gray-500">{template.fields.length} fields</p>
+
+              <p className="mt-1 text-sm text-gray-500">
+                Updated: {new Date(template.updatedAt).toLocaleString()}
+              </p>
+
+              <div className="mt-4 flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => navigate(`/templates/${template.id}/builder`)}
+                  className="rounded border px-3 py-1"
+                >
+                  Open
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => deleteTemplate(template.id)}
+                  className="rounded border px-3 py-1"
+                >
+                  Delete
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
 };
+
+export default TemplatesPage;
