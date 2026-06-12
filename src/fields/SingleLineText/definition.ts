@@ -1,5 +1,6 @@
 import { nanoid } from "nanoid";
 import type { SingleLineTextField } from "../../types/field.types";
+import { SingleLineTextRenderer } from "./Renderer";
 
 const singleLineTextDefinition = {
   type: "single_line_text" as const,
@@ -13,6 +14,7 @@ const singleLineTextDefinition = {
       placeholder: "",
     };
   },
+  Renderer: SingleLineTextRenderer,
 };
 
 export default singleLineTextDefinition;

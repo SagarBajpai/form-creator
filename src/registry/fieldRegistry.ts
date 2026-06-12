@@ -1,11 +1,12 @@
+import type { ComponentType } from "react";
 import singleLineTextDefinition from "../fields/SingleLineText/definition";
 
 import type { Field, FieldType } from "../types/field.types";
 
 export interface FieldDefinition {
   type: FieldType;
-
   createDefaultField: () => Field;
+  Renderer: ComponentType<{ field: Field }>;
 }
 
 export const fieldRegistry = {
