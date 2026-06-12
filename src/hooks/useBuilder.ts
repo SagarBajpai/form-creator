@@ -1,20 +1,30 @@
 import { useMemo, useState } from "react";
-import type { Field, FieldType } from "../types/field.types";
-import { getFieldDefinition } from "../registry/fieldRegistry";
 
-export const useBuilder = (initialFields: Field[] = []) => {
-  const [fields, setFields] = useState<Field[]>(initialFields);
+import { getFieldDefinition } from "../registry/fieldRegistry";
+import type { Field, FieldType } from "../types/field.types";
+
+export const useBuilder = (initialFields?: Field[]) => {
+  const [fields, setFields] = useState<Field[]>(() => initialFields ?? []);
+
   const [selectedFieldId, setSelectedFieldId] = useState<string | null>(null);
 
-  const selectedField = useMemo(
-    () => fields.find((field) => field.id === selectedFieldId) ?? null,
-    [fields, selectedFieldId],
-  );
+  const selectedField = useMemo(() => {
+    const matchingField = fields.find((field) => field.id === selectedFieldId) ?? null;
+
+    return matchingField;
+  }, [fields, selectedFieldId]);
 
   const addField = (fieldType: FieldType) => {
     const definition = getFieldDefinition(fieldType);
+
     const newField = definition.createDefaultField();
-    setFields((previousFields) => [...previousFields, newField]);
+
+    setFields((previousFields) => {
+      const updatedFields = [...previousFields, newField];
+
+      return updatedFields;
+    });
+
     setSelectedFieldId(newField.id);
   };
 
@@ -41,11 +51,14 @@ export const useBuilder = (initialFields: Field[] = []) => {
 
   return {
     fields,
+
     selectedFieldId,
     selectedField,
+
     addField,
-    setFields,
-    setSelectedFieldId,
+
     updateFieldLabel,
+
+    setSelectedFieldId,
   };
 };
