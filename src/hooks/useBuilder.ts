@@ -18,6 +18,27 @@ export const useBuilder = (initialFields: Field[] = []) => {
     setSelectedFieldId(newField.id);
   };
 
+  const updateFieldLabel = (fieldId: string, label: string) => {
+    setFields((previousFields) => {
+      const updatedFields = previousFields.map((field) => {
+        const isTargetField = field.id === fieldId;
+
+        if (!isTargetField) {
+          return field;
+        }
+
+        const updatedField = {
+          ...field,
+          label,
+        };
+
+        return updatedField;
+      });
+
+      return updatedFields;
+    });
+  };
+
   return {
     fields,
     selectedFieldId,
@@ -25,5 +46,6 @@ export const useBuilder = (initialFields: Field[] = []) => {
     addField,
     setFields,
     setSelectedFieldId,
+    updateFieldLabel,
   };
 };
