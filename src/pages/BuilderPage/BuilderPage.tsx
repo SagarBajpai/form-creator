@@ -1,6 +1,6 @@
-import { BuilderCanvas } from "../../components/BuilderCanvas/BuilderCanvas";
-import { BuilderProperties } from "../../components/BuilderProperties/BuilderProperties";
-import { BuilderSidebar } from "../../components/BuilderSidebar/BuilderSidebar";
+import { BuilderCanvas } from "../../components/BuilderCanvas";
+import { BuilderProperties } from "../../components/BuilderProperties";
+import { BuilderSidebar } from "../../components/BuilderSidebar";
 
 const BuilderPage = () => {
   return (
