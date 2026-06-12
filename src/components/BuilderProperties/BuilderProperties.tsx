@@ -1,8 +1,11 @@
+import { getFieldDefinition } from "../../registry/fieldRegistry";
 import type { Field } from "../../types/field.types";
 
 export interface BuilderPropertiesProps {
   field: Field | null;
+
   onUpdateFieldLabel: (fieldId: string, label: string) => void;
+
   onDeleteField: (fieldId: string) => void;
 }
 
@@ -21,26 +24,18 @@ export const BuilderProperties = ({
     );
   }
 
-  const handleLabelChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const label = event.target.value;
+  const definition = getFieldDefinition(field.type);
 
-    onUpdateFieldLabel(field.id, label);
-  };
+  const Settings = definition.Settings;
 
   return (
     <aside className="border-l p-4">
       <h2 className="text-sm font-semibold uppercase tracking-wide">Properties</h2>
 
       <div className="mt-4">
-        <label className="mb-2 block text-sm font-medium">Label</label>
-
-        <input
-          type="text"
-          value={field.label}
-          onChange={handleLabelChange}
-          className="w-full rounded border p-2"
-        />
+        <Settings field={field} onUpdateFieldLabel={onUpdateFieldLabel} />
       </div>
+
       <button
         type="button"
         onClick={() => onDeleteField(field.id)}
