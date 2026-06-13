@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 import singleLineTextDefinition from "../fields/SingleLineText/definition";
-
+import { numberDefinition } from "../fields/Number";
 import type { Field, FieldType } from "../types/field.types";
 import type { FieldSettingsProps } from "../types/fieldSettings.types";
 
@@ -13,6 +13,7 @@ export interface FieldDefinition {
 
 export const fieldRegistry = {
   single_line_text: singleLineTextDefinition,
+  number: numberDefinition,
 } satisfies Partial<Record<FieldType, FieldDefinition>>;
 
 export const getFieldDefinition = (type: FieldType): FieldDefinition => {
