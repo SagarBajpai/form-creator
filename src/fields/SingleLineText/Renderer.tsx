@@ -6,15 +6,8 @@ export interface SingleLineTextRendererProps {
 
 export const SingleLineTextRenderer = ({ field }: SingleLineTextRendererProps) => {
   return (
-    <div className="space-y-2">
-      <label className="block text-sm font-medium">{field.label}</label>
-
-      <input
-        type="text"
-        placeholder={field.placeholder}
-        className="w-full rounded border p-2"
-        disabled
-      />
+    <div className="space-y-2 cursor-pointer">
+      <label className="block text-sm font-medium cursor-pointer">{field.label}</label>
     </div>
   );
 };

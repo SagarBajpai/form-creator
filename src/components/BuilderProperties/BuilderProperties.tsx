@@ -16,9 +16,8 @@ export const BuilderProperties = ({
 }: BuilderPropertiesProps) => {
   if (!field) {
     return (
-      <aside className="border-l p-4">
+      <aside className=" p-4">
         <h2 className="text-sm font-semibold uppercase tracking-wide">Properties</h2>
-
         <p className="mt-4 text-sm text-gray-500">Select a field to edit</p>
       </aside>
     );
@@ -29,20 +28,26 @@ export const BuilderProperties = ({
   const Settings = definition.Settings;
 
   return (
-    <aside className="border-l p-4">
-      <h2 className="text-sm font-semibold uppercase tracking-wide">Properties</h2>
+    <aside className="rounded-xl bg-white p-6 shadow-sm">
+      <h2 className="mb-6 text-xs font-semibold uppercase tracking-wide">Field Settings</h2>
 
       <div className="mt-4">
         <Settings field={field} onUpdateFieldLabel={onUpdateFieldLabel} />
       </div>
 
-      <button
-        type="button"
-        onClick={() => onDeleteField(field.id)}
-        className="mt-6 rounded border border-red-500 px-3 py-2"
-      >
-        Delete Field
-      </button>
+      <div className="mt-8 border-t pt-6">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-red-500">
+          Danger Zone
+        </p>
+
+        <button
+          type="button"
+          onClick={() => onDeleteField(field.id)}
+          className="rounded-lg border border-red-500 px-4 py-2 text-red-500 cursor-pointer"
+        >
+          Delete Field
+        </button>
+      </div>
     </aside>
   );
 };
