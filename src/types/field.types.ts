@@ -24,6 +24,7 @@ export interface BaseField {
   required?: boolean;
   conditions?: FieldCondition[];
   hidden?: boolean;
+  placeholder?: string;
 }
 
 export interface SelectOption {
