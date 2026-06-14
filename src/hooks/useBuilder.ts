@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 
 import { getFieldDefinition } from "../registry/fieldRegistry";
-import type { Field, FieldType } from "../types/field.types";
+import type { Field, FieldType, FieldUpdates } from "../types/field.types";
+import { generateFieldKey } from "../utils/generateFieldKey";
 
 export const useBuilder = (initialFields?: Field[]) => {
   const [fields, setFields] = useState<Field[]>(() => initialFields ?? []);
@@ -19,6 +20,8 @@ export const useBuilder = (initialFields?: Field[]) => {
 
     const newField = definition.createDefaultField();
 
+    newField.key = generateFieldKey(fieldType, fields);
+
     setFields((previousFields) => {
       const updatedFields = [...previousFields, newField];
 
@@ -28,7 +31,7 @@ export const useBuilder = (initialFields?: Field[]) => {
     setSelectedFieldId(newField.id);
   };
 
-  const updateFieldLabel = (fieldId: string, label: string) => {
+  const updateField = (fieldId: string, updates: FieldUpdates) => {
     setFields((previousFields) => {
       const updatedFields = previousFields.map((field) => {
         const isTargetField = field.id === fieldId;
@@ -39,8 +42,8 @@ export const useBuilder = (initialFields?: Field[]) => {
 
         const updatedField = {
           ...field,
-          label,
-        };
+          ...updates,
+        } as Field;
 
         return updatedField;
       });
@@ -71,7 +74,7 @@ export const useBuilder = (initialFields?: Field[]) => {
 
     addField,
     deleteField,
-    updateFieldLabel,
+    updateField,
 
     setSelectedFieldId,
   };

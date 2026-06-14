@@ -1,6 +1,6 @@
-import type { Field } from "./field.types";
+import type { Field, FieldUpdates } from "./field.types";
 
 export interface FieldSettingsProps {
   field: Field;
-  onUpdateFieldLabel: (fieldId: string, label: string) => void;
+  onUpdateField: (fieldId: string, updates: FieldUpdates) => void;
 }

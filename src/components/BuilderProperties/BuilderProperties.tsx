@@ -1,17 +1,17 @@
 import { getFieldDefinition } from "../../registry/fieldRegistry";
-import type { Field } from "../../types/field.types";
+import type { Field, FieldUpdates } from "../../types/field.types";
 
 export interface BuilderPropertiesProps {
   field: Field | null;
 
-  onUpdateFieldLabel: (fieldId: string, label: string) => void;
+  onUpdateField: (fieldId: string, updates: FieldUpdates) => void;
 
   onDeleteField: (fieldId: string) => void;
 }
 
 export const BuilderProperties = ({
   field,
-  onUpdateFieldLabel,
+  onUpdateField,
   onDeleteField,
 }: BuilderPropertiesProps) => {
   if (!field) {
@@ -32,7 +32,7 @@ export const BuilderProperties = ({
       <h2 className="mb-6 text-xs font-semibold uppercase tracking-wide">Field Settings</h2>
 
       <div className="mt-4">
-        <Settings field={field} onUpdateFieldLabel={onUpdateFieldLabel} />
+        <Settings field={field} onUpdateField={onUpdateField} />
       </div>
 
       <div className="mt-8 border-t pt-6">

@@ -1,5 +1,7 @@
 import type { ConditionalSettings } from "./condition.types";
 
+export type FieldUpdates = Partial<Field>;
+
 /** All supported field type discriminators */
 export type FieldType =
   | "single_line_text"
@@ -15,11 +17,13 @@ export type FieldType =
 /** Shared builder metadata for every field */
 export interface BaseField {
   id: string;
+  key: string;
   label: string;
   description?: string;
   order: number;
   required?: boolean;
   conditionalSettings?: ConditionalSettings;
+  hidden?: boolean;
 }
 
 export interface SelectOption {
@@ -39,6 +43,8 @@ export interface SingleLineTextField extends BaseField {
   suffix?: string;
 
   defaultValue?: string;
+
+  required?: boolean;
 }
 
 export interface MultiLineTextField extends BaseField {

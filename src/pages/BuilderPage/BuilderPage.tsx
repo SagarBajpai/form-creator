@@ -40,7 +40,7 @@ const BuilderPage = () => {
         />
         <BuilderProperties
           field={builder.selectedField}
-          onUpdateFieldLabel={builder.updateFieldLabel}
+          onUpdateField={builder.updateField}
           onDeleteField={builder.deleteField}
         />
       </div>
