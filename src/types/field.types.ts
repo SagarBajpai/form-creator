@@ -31,6 +31,7 @@ export interface SelectOption {
   id: string;
   label: string;
   value: string;
+  order: number;
 }
 
 export interface SingleLineTextField extends BaseField {
@@ -98,7 +99,7 @@ export interface SingleSelectField extends BaseField {
    * Assignment requirement:
    * radio | dropdown | tiles
    */
-  displayType: "radio" | "dropdown" | "tiles";
+  displayType?: "radio" | "dropdown" | "tiles";
 
   defaultValue?: string;
 }

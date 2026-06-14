@@ -4,13 +4,13 @@ import { multiLineTextDefinition } from "../fields/MultiLineText/definition";
 import { numberDefinition } from "../fields/Number";
 import { dateDefinition } from "../fields/Date";
 import type { Field, FieldType } from "../types/field.types";
-import type { FieldSettingsProps } from "../types/fieldSettings.types";
+import { singleSelectDefinition } from "../fields/SingleSelect";
 
 export interface FieldDefinition {
   type: FieldType;
   createDefaultField: () => Field;
   Renderer: ComponentType<{ field: Field }>;
-  Settings: ComponentType<FieldSettingsProps>;
+  Settings: ComponentType<{ field: Field }>;
 }
 
 export const fieldRegistry = {
@@ -18,6 +18,7 @@ export const fieldRegistry = {
   number: numberDefinition,
   multi_line_text: multiLineTextDefinition,
   date: dateDefinition,
+  single_select: singleSelectDefinition,
 } satisfies Partial<Record<FieldType, FieldDefinition>>;
 
 export const getFieldDefinition = (type: FieldType): FieldDefinition => {

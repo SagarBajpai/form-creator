@@ -10,7 +10,7 @@ interface ConditionsSectionProps {
   onUpdateField: (fieldId: string, updates: FieldUpdates) => void;
 }
 
-export const ConditionsSection = ({ field, fields, onUpdateField }: ConditionsSectionProps) => {
+export const ConditionsSection = ({ field, onUpdateField }: ConditionsSectionProps) => {
   const conditions = field.conditions ?? [];
 
   const handleAddCondition = () => {
