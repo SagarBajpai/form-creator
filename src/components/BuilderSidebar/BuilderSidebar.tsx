@@ -1,5 +1,6 @@
 import { FIELD_METADATA } from "../../constants/fieldLabels";
 import type { FieldType } from "../../types/field.types";
+import { fieldRegistry } from "../../registry/fieldRegistry";
 
 export interface BuilderSidebarProps {
   onAddField: (fieldType: FieldType) => void;
@@ -25,13 +26,14 @@ const FieldButton = ({
 };
 
 export const BuilderSidebar = ({ onAddField }: BuilderSidebarProps) => {
+  const registeredFields = Object.values(fieldRegistry);
   return (
     <aside className="rounded-xl bg-white p-4 shadow-sm">
       <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide">Fields</h2>
       <div className="flex flex-col gap-2">
-        <FieldButton fieldType="single_line_text" onAddField={onAddField} />
-        <FieldButton fieldType="number" onAddField={onAddField} />
-        <FieldButton fieldType="date" onAddField={onAddField} />
+        {registeredFields.map((field) => (
+          <FieldButton fieldType={field.type} onAddField={onAddField} />
+        ))}
       </div>
     </aside>
   );

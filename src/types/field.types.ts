@@ -20,7 +20,7 @@ export interface BaseField {
   key: string;
   label: string;
   description?: string;
-  order: number;
+  order?: number;
   required?: boolean;
   conditions?: FieldCondition[];
   hidden?: boolean;
