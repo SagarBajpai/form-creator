@@ -11,6 +11,7 @@ export const numberDefinition = {
   createDefaultField(): NumberField {
     return {
       id: nanoid(),
+      key: "",
 
       type: "number",
 

@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import singleLineTextDefinition from "../fields/SingleLineText/definition";
 import { multiLineTextDefinition } from "../fields/MultiLineText/definition";
 import { numberDefinition } from "../fields/Number";
+import { dateDefinition } from "../fields/Date";
 import type { Field, FieldType } from "../types/field.types";
 import type { FieldSettingsProps } from "../types/fieldSettings.types";
 
@@ -16,6 +17,7 @@ export const fieldRegistry = {
   single_line_text: singleLineTextDefinition,
   number: numberDefinition,
   multi_line_text: multiLineTextDefinition,
+  date: dateDefinition,
 } satisfies Partial<Record<FieldType, FieldDefinition>>;
 
 export const getFieldDefinition = (type: FieldType): FieldDefinition => {
