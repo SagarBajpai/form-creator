@@ -1,4 +1,4 @@
-import type { ConditionalSettings } from "./condition.types";
+import type { FieldCondition } from "./condition.types";
 
 export type FieldUpdates = Partial<Field>;
 
@@ -22,7 +22,7 @@ export interface BaseField {
   description?: string;
   order: number;
   required?: boolean;
-  conditionalSettings?: ConditionalSettings;
+  conditions?: FieldCondition[];
   hidden?: boolean;
 }
 

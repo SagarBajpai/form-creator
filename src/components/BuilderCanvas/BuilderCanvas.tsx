@@ -27,7 +27,6 @@ export const BuilderCanvas = ({ fields, selectedFieldId, onSelectField }: Builde
       <div className="mx-auto max-w-3xl space-y-4 p-6">
         {fields.map((field) => {
           const isSelected = selectedFieldId === field.id;
-
           return (
             <button
               key={field.id}
@@ -49,10 +48,8 @@ export const BuilderCanvas = ({ fields, selectedFieldId, onSelectField }: Builde
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="font-medium text-slate-900">{field.label}</h3>
-
                   <p className="mt-1 text-xs text-slate-400">{field.key}</p>
                 </div>
-
                 <span className="rounded-full bg-slate-100 px-2 py-1 text-xs text-slate-600">
                   {FIELD_METADATA[field.type].name}
                 </span>

@@ -3,14 +3,14 @@ import type { Field, FieldUpdates } from "../../types/field.types";
 
 export interface BuilderPropertiesProps {
   field: Field | null;
-
+  fields: Field[];
   onUpdateField: (fieldId: string, updates: FieldUpdates) => void;
-
   onDeleteField: (fieldId: string) => void;
 }
 
 export const BuilderProperties = ({
   field,
+  fields,
   onUpdateField,
   onDeleteField,
 }: BuilderPropertiesProps) => {
@@ -28,11 +28,11 @@ export const BuilderProperties = ({
   const Settings = definition.Settings;
 
   return (
-    <aside className="rounded-xl bg-white p-6 shadow-sm">
+    <aside className="rounded-xl bg-white p-6 shadow-sm overflow-y-auto max-h-[calc(100vh-120px)]">
       <h2 className="mb-6 text-xs font-semibold uppercase tracking-wide">Field Settings</h2>
 
       <div className="mt-4">
-        <Settings field={field} onUpdateField={onUpdateField} />
+        <Settings field={field} fields={fields} onUpdateField={onUpdateField} />
       </div>
 
       <div className="mt-8 border-t pt-6">

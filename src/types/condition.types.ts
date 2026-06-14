@@ -39,17 +39,3 @@ export interface RuntimeFieldState {
   visible: boolean;
   required: boolean;
 }
-
-export interface ConditionalSettings {
-  /**
-   * State when no condition matches
-   */
-  defaultVisible: boolean;
-
-  /**
-   * State when no condition matches
-   */
-  defaultRequired: boolean;
-
-  conditions: FieldCondition[];
-}
