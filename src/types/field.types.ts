@@ -148,6 +148,13 @@ export interface CalculationField extends BaseField {
   decimalPlaces?: number;
 }
 
+export interface FieldRendererProps<TField> {
+  field: TField;
+  mode: "builder" | "preview";
+  value: unknown;
+  onChange: (value: unknown) => void;
+}
+
 /** Discriminated union of all field definitions */
 export type Field =
   | SingleLineTextField

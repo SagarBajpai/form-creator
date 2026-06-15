@@ -6,12 +6,10 @@ export interface SectionHeaderRendererProps {
 
 export const SectionHeaderRenderer = ({ field }: SectionHeaderRendererProps) => {
   return (
-    <div className="space-y-2 cursor-pointer">
-      <label className="block cursor-pointer text-sm font-medium">
-        {field.label}
-        {field.required && <span className="ml-1 text-red-500">*</span>}
-        <p className="text-sm text-slate-400">{field.placeholder || "No placeholder configured"}</p>
-      </label>
+    <div className="space-y-2">
+      <h2 className="text-xl font-semibold text-slate-900">{field.label}</h2>
+
+      {field.subtitle && <p className="text-sm text-slate-500">{field.subtitle}</p>}
     </div>
   );
 };
