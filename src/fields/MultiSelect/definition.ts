@@ -2,10 +2,9 @@ import { nanoid } from "nanoid";
 
 import { MultiSelectRenderer } from "./Renderer";
 import { MultiSelectSettings } from "./Settings";
+import type { FieldDefinition, MultiSelectField } from "../../types/field.types";
 
-import type { MultiSelectField } from "../../types/field.types";
-
-export const multiSelectDefinition = {
+export const multiSelectDefinition: FieldDefinition<MultiSelectField> = {
   type: "multi_select" as const,
 
   createDefaultField(): MultiSelectField {

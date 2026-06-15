@@ -1,20 +1,12 @@
-import type { ComponentType } from "react";
 import singleLineTextDefinition from "../fields/SingleLineText/definition";
 import { multiLineTextDefinition } from "../fields/MultiLineText/definition";
 import { numberDefinition } from "../fields/Number";
 import { dateDefinition } from "../fields/Date";
-import type { Field, FieldType } from "../types/field.types";
+import type { FieldDefinition, FieldType } from "../types/field.types";
 import { singleSelectDefinition } from "../fields/SingleSelect";
 import { multiSelectDefinition } from "../fields/MultiSelect";
 import { fileUploadDefinition } from "../fields/FileUpload";
 import { sectionHeaderDefinition } from "../fields/SectionHeader/definition";
-
-export interface FieldDefinition {
-  type: FieldType;
-  createDefaultField: () => Field;
-  Renderer: ComponentType<{ field: Field }>;
-  Settings: ComponentType<{ field: Field }>;
-}
 
 export const fieldRegistry = {
   section_header: sectionHeaderDefinition,

@@ -2,10 +2,9 @@ import { nanoid } from "nanoid";
 
 import { SingleSelectRenderer } from "./Renderer";
 import { SingleSelectSettings } from "./Settings";
+import type { FieldDefinition, SingleSelectField } from "../../types/field.types";
 
-import type { SingleSelectField } from "../../types/field.types";
-
-export const singleSelectDefinition = {
+export const singleSelectDefinition: FieldDefinition<SingleSelectField> = {
   type: "single_select" as const,
 
   createDefaultField(): SingleSelectField {

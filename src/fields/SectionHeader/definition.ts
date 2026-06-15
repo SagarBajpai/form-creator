@@ -2,10 +2,9 @@ import { nanoid } from "nanoid";
 
 import { SectionHeaderRenderer } from "./Renderer";
 import { SectionHeaderSettings } from "./Settings";
+import type { FieldDefinition, SectionHeaderField } from "../../types/field.types";
 
-import type { SectionHeaderField } from "../../types/field.types";
-
-export const sectionHeaderDefinition = {
+export const sectionHeaderDefinition: FieldDefinition<SectionHeaderField> = {
   type: "section_header" as const,
 
   createDefaultField(): SectionHeaderField {

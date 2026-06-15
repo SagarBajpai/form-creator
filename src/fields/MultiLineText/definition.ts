@@ -1,9 +1,9 @@
 import { nanoid } from "nanoid";
-import type { MultiLineTextField } from "../../types/field.types";
+import type { FieldDefinition, MultiLineTextField } from "../../types/field.types";
 import { MultiLineTextRenderer } from "./Renderer";
 import { MultiLineTextSettings } from "./Settings";
 
-export const multiLineTextDefinition = {
+export const multiLineTextDefinition: FieldDefinition<MultiLineTextField> = {
   type: "multi_line_text" as const,
 
   createDefaultField(): MultiLineTextField {

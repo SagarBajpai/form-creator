@@ -1,3 +1,4 @@
+import type { ComponentType } from "react";
 import type { FieldCondition } from "./condition.types";
 
 export type FieldUpdates = Partial<Field>;
@@ -153,6 +154,13 @@ export interface FieldRendererProps<TField> {
   mode: "builder" | "preview";
   value: unknown;
   onChange: (value: unknown) => void;
+}
+
+export interface FieldDefinition<TField extends Field = Field> {
+  type: FieldType;
+  createDefaultField: () => TField;
+  Renderer: ComponentType<FieldRendererProps<TField>>;
+  Settings: ComponentType<{ field: Field }>;
 }
 
 /** Discriminated union of all field definitions */

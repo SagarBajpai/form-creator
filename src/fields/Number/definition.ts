@@ -3,9 +3,9 @@ import { nanoid } from "nanoid";
 import { NumberRenderer } from "./Renderer";
 import { NumberSettings } from "./Settings";
 
-import type { NumberField } from "../../types/field.types";
+import type { FieldDefinition, NumberField } from "../../types/field.types";
 
-export const numberDefinition = {
+export const numberDefinition: FieldDefinition<NumberField> = {
   type: "number" as const,
 
   createDefaultField(): NumberField {

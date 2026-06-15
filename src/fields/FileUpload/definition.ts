@@ -2,10 +2,9 @@ import { nanoid } from "nanoid";
 
 import { FileUploadRenderer } from "./Renderer";
 import { FileUploadSettings } from "./Settings";
+import type { FieldDefinition, FileUploadField } from "../../types/field.types";
 
-import type { FileUploadField } from "../../types/field.types";
-
-export const fileUploadDefinition = {
+export const fileUploadDefinition: FieldDefinition<FileUploadField> = {
   type: "file_upload" as const,
 
   createDefaultField(): FileUploadField {

@@ -2,10 +2,9 @@ import { nanoid } from "nanoid";
 
 import { DateRenderer } from "./Renderer";
 import { DateSettings } from "./Settings";
+import type { DateField, FieldDefinition } from "../../types/field.types";
 
-import type { DateField } from "../../types/field.types";
-
-export const dateDefinition = {
+export const dateDefinition: FieldDefinition<DateField> = {
   type: "date" as const,
 
   createDefaultField(): DateField {
