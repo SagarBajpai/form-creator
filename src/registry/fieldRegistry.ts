@@ -7,6 +7,7 @@ import type { Field, FieldType } from "../types/field.types";
 import { singleSelectDefinition } from "../fields/SingleSelect";
 import { multiSelectDefinition } from "../fields/MultiSelect";
 import { fileUploadDefinition } from "../fields/FileUpload";
+import { sectionHeaderDefinition } from "../fields/SectionHeader/definition";
 
 export interface FieldDefinition {
   type: FieldType;
@@ -16,6 +17,7 @@ export interface FieldDefinition {
 }
 
 export const fieldRegistry = {
+  section_header: sectionHeaderDefinition,
   single_line_text: singleLineTextDefinition,
   number: numberDefinition,
   multi_line_text: multiLineTextDefinition,

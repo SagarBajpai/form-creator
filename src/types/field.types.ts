@@ -134,7 +134,7 @@ export interface FileUploadField extends BaseField {
 
 export interface SectionHeaderField extends BaseField {
   type: "section_header";
-
+  subtitle?: string;
   size: "xs" | "small" | "medium" | "large" | "xl";
 }
 
