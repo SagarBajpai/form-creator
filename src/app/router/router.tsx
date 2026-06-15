@@ -16,7 +16,7 @@ export const router = createBrowserRouter([
     element: <BuilderPage />,
   },
   {
-    path: "/templates/:templateId/fill",
+    path: "/templates/:templateId/preview",
     element: <FillPage />,
   },
   {

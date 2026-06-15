@@ -15,7 +15,7 @@ export const numberDefinition: FieldDefinition<NumberField> = {
 
       type: "number",
 
-      label: "Untitled Number Field",
+      label: "Field Upload",
 
       order: 0,
 

@@ -1,31 +1,19 @@
-import { useParams } from "react-router-dom";
-
+import { useParams, useNavigate } from "react-router-dom";
 import { BuilderCanvas } from "../../components/BuilderCanvas";
 import { BuilderProperties } from "../../components/BuilderProperties";
 import { BuilderSidebar } from "../../components/BuilderSidebar";
-
 import { useBuilder } from "../../hooks/useBuilder";
 import { useTemplates } from "../../hooks/useTemplates";
 import { useTemplatePersistence } from "../../hooks/useTemplatePersistence";
-import { useState } from "react";
-import type { PageMode } from "../../types/page.types";
 
 const BuilderPage = () => {
   const { templateId } = useParams();
+  const navigate = useNavigate();
   const { getTemplateById } = useTemplates();
   const template = getTemplateById(templateId ?? "");
   const initialFields = template?.fields ?? [];
   const builder = useBuilder(initialFields);
   const { saveFields } = useTemplatePersistence(templateId ?? "");
-  const [mode, setMode] = useState<PageMode>("builder");
-  const [responses, setResponses] = useState<Record<string, unknown>>({});
-
-  const updateResponse = (fieldId: string, value: unknown) => {
-    setResponses((previous) => ({
-      ...previous,
-      [fieldId]: value,
-    }));
-  };
 
   return (
     <div className="h-screen">
@@ -35,23 +23,15 @@ const BuilderPage = () => {
           <p className="text-sm text-slate-500">{template?.title ?? "Untitled Form"}</p>
         </div>
         <div className="flex gap-2">
-          {mode === "builder" ? (
-            <button
-              type="button"
-              onClick={() => setMode("preview")}
-              className="border border-slate-500 hover:bg-gray-100 rounded-lg px-4 py-2 cursor-pointer hover:bg-gray-100"
-            >
-              Preview
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setMode("builder")}
-              className="border border-slate-500 hover:bg-gray-100 rounded-lg px-4 py-2 cursor-pointer hover:bg-gray-100"
-            >
-              Builder
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => {
+              navigate(`/templates/${template.id}/preview`);
+            }}
+            className="border border-slate-500 hover:bg-gray-100 rounded-lg px-4 py-2 cursor-pointer hover:bg-gray-100"
+          >
+            Preview
+          </button>
           <button
             type="button"
             onClick={() => saveFields(builder.fields)}
