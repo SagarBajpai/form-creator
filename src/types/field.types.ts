@@ -125,6 +125,11 @@ export interface FileUploadField extends BaseField {
   allowedFileTypes: string[];
 
   maxFiles?: number;
+
+  /**
+   * Maximum file size in MB
+   */
+  maxFileSizeMb: number;
 }
 
 export interface SectionHeaderField extends BaseField {

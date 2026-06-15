@@ -6,6 +6,7 @@ import { dateDefinition } from "../fields/Date";
 import type { Field, FieldType } from "../types/field.types";
 import { singleSelectDefinition } from "../fields/SingleSelect";
 import { multiSelectDefinition } from "../fields/MultiSelect";
+import { fileUploadDefinition } from "../fields/FileUpload";
 
 export interface FieldDefinition {
   type: FieldType;
@@ -21,6 +22,7 @@ export const fieldRegistry = {
   date: dateDefinition,
   single_select: singleSelectDefinition,
   multi_select: multiSelectDefinition,
+  file_upload: fileUploadDefinition,
 } satisfies Partial<Record<FieldType, FieldDefinition>>;
 
 export const getFieldDefinition = (type: FieldType): FieldDefinition => {
