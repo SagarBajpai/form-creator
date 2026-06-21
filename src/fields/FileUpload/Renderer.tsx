@@ -1,10 +1,13 @@
-import type { FileUploadField } from "../../types/field.types";
+import type {
+  FieldRendererProps,
+  FileUploadField,
+} from "../../types/field.types";
 
-export interface FileUploadRendererProps {
-  field: FileUploadField;
-}
-
-export const FileUploadRenderer = ({ field }: FileUploadRendererProps) => {
+export const FileUploadRenderer = ({
+  field,
+  onChange,
+  error,
+}: FieldRendererProps<FileUploadField>) => {
   return (
     <div className="space-y-2">
       <label className="block text-sm font-medium">
@@ -12,19 +15,20 @@ export const FileUploadRenderer = ({ field }: FileUploadRendererProps) => {
         {field.required && <span className="ml-1 text-red-500">*</span>}
       </label>
 
-      {field.description && <p className="text-sm text-slate-500">{field.description}</p>}
+      {field.description && (
+        <p className="text-sm text-slate-500">{field.description}</p>
+      )}
 
       <input
         type="file"
-        multiple={field.maxFiles > 1}
-        accept={(field.allowedFileTypes ?? []).join(",")}
-        className="block w-full"
+        multiple={field.maxFiles! > 1}
+        accept={field.allowedFileTypes.join(",")}
+        onChange={(event) => {
+          onChange(Array.from(event.target.files ?? []));
+        }}
       />
 
-      <div className="text-xs text-slate-500">
-        Max files: {field.maxFiles}
-        {field.maxFileSizeMb && ` • Max size: ${field.maxFileSizeMb} MB`}
-      </div>
+      {error && <p className="text-sm text-red-500">{error}</p>}
     </div>
   );
 };

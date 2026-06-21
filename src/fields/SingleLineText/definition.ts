@@ -11,18 +11,12 @@ const singleLineTextDefinition: FieldDefinition<SingleLineTextField> = {
       id: nanoid(),
       key: "",
       type: "single_line_text",
-
       label: "Untitled Text Field",
-
       order: 0,
-
       placeholder: "",
-
       required: false,
-
       minLength: undefined,
       maxLength: undefined,
-
       hidden: false,
     };
   },

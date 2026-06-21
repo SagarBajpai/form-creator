@@ -20,7 +20,9 @@ const BuilderPage = () => {
       <header className="flex items-center justify-between border-b bg-white px-6 py-4">
         <div>
           <h1 className="text-xl font-semibold">Form Builder</h1>
-          <p className="text-sm text-slate-500">{template?.title ?? "Untitled Form"}</p>
+          <p className="text-sm text-slate-500">
+            {template?.title ?? "Untitled Form"}
+          </p>
         </div>
         <div className="flex gap-2">
           <button
@@ -47,6 +49,7 @@ const BuilderPage = () => {
           fields={builder.fields}
           selectedFieldId={builder.selectedFieldId}
           onSelectField={builder.setSelectedFieldId}
+          onDeleteField={builder.deleteField}
         />
         <BuilderProperties
           field={builder.selectedField}

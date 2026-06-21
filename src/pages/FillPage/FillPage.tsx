@@ -2,17 +2,44 @@ import { useNavigate, useParams } from "react-router-dom";
 import { storage } from "../../storage/localStorage";
 import { getFieldDefinition } from "../../registry/fieldRegistry";
 import { useState } from "react";
+import { evaluateFieldState } from "../../utils/evaluateFieldConditions";
+import { validateField } from "../../utils/validateField";
 
 export const FillPage = () => {
   const navigate = useNavigate();
   const { templateId } = useParams();
   const [responses, setResponses] = useState<Record<string, unknown>>({});
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
   const updateResponse = (fieldId: string, value: unknown) => {
     setResponses((previous) => ({
       ...previous,
       [fieldId]: value,
     }));
+  };
+
+  const validate = () => {
+    const nextErrors: Record<string, string> = {};
+
+    template.fields.forEach((field) => {
+      console.log(field, responses[field.id]);
+      const error = validateField(field, responses[field.id]);
+      if (error) {
+        nextErrors[field.id] = error;
+      }
+    });
+
+    return nextErrors;
+  };
+
+  const handleSubmit = () => {
+    const nextErrors = validate();
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
+      return;
+    }
+    alert("Form submitted successfully");
+    console.log(responses);
   };
 
   const template = templateId ? storage.getTemplateById(templateId) : undefined;
@@ -37,17 +64,28 @@ export const FillPage = () => {
         </div>
       </header>
       <div className="mx-auto max-w-3xl p-6">
-        <pre>{JSON.stringify(responses, null, 2)}</pre>
         <div className="space-y-4">
           {template.fields.map((field) => {
             const definition = getFieldDefinition(field.type);
             const Renderer = definition.Renderer;
+            const runtimeState = evaluateFieldState(field, responses);
+
+            if (!runtimeState.visible) {
+              return null;
+            }
             return (
-              <div key={field.id} className="rounded-xl border border-slate-200 bg-white p-4">
+              <div
+                key={field.id}
+                className="rounded-xl border border-slate-200 bg-white p-4"
+              >
                 <Renderer
-                  field={field}
+                  field={{
+                    ...field,
+                    required: runtimeState.required,
+                  }}
                   mode="preview"
                   value={responses[field.id]}
+                  error={errors[field.id]}
                   onChange={(value) => updateResponse(field.id, value)}
                 />
               </div>
@@ -55,7 +93,11 @@ export const FillPage = () => {
           })}
         </div>
 
-        <button type="button" className="mt-6 rounded-lg bg-black px-4 py-2 text-white">
+        <button
+          type="button"
+          onClick={handleSubmit}
+          className="mt-6 rounded-lg bg-black px-4 py-2 text-white cursor-pointer"
+        >
           Submit
         </button>
       </div>

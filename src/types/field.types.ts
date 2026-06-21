@@ -154,6 +154,7 @@ export interface FieldRendererProps<TField> {
   mode: "builder" | "preview";
   value: unknown;
   onChange: (value: unknown) => void;
+  error?: string;
 }
 
 export interface FieldDefinition<TField extends Field = Field> {

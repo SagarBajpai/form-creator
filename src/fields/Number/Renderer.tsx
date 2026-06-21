@@ -1,10 +1,11 @@
-import type { NumberField } from "../../types/field.types";
+import type { FieldRendererProps, NumberField } from "../../types/field.types";
 
-export interface NumberRendererProps {
-  field: NumberField;
-}
-
-export const NumberRenderer = ({ field }: NumberRendererProps) => {
+export const NumberRenderer = ({
+  field,
+  value,
+  onChange,
+  error,
+}: FieldRendererProps<NumberField>) => {
   return (
     <div className="space-y-2">
       <label className="block text-sm font-medium">
@@ -16,9 +17,19 @@ export const NumberRenderer = ({ field }: NumberRendererProps) => {
 
       <input
         type="number"
+        value={(value as number | undefined) ?? ""}
+        onChange={(event) => {
+          const nextValue = event.target.value;
+
+          onChange(nextValue === "" ? undefined : Number(nextValue));
+        }}
         placeholder={field.placeholder}
-        className="w-full rounded-lg border border-slate-300 px-3 py-2"
+        className={`w-full rounded-lg border px-3 py-2 ${
+          error ? "border-red-500 focus:border-red-500" : "border-slate-300"
+        }`}
       />
+
+      {error && <p className="text-sm text-red-500">{error}</p>}
     </div>
   );
 };

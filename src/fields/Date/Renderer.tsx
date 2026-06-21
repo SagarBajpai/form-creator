@@ -1,10 +1,11 @@
-import type { DateField } from "../../types/field.types";
+import type { DateField, FieldRendererProps } from "../../types/field.types";
 
-export interface DateRendererProps {
-  field: DateField;
-}
-
-export const DateRenderer = ({ field }: DateRendererProps) => {
+export const DateRenderer = ({
+  field,
+  value,
+  onChange,
+  error,
+}: FieldRendererProps<DateField>) => {
   return (
     <div className="space-y-2">
       <label className="block text-sm font-medium">
@@ -12,9 +13,22 @@ export const DateRenderer = ({ field }: DateRendererProps) => {
         {field.required && <span className="ml-1 text-red-500">*</span>}
       </label>
 
-      {field.description && <p className="text-sm text-slate-500">{field.description}</p>}
+      {field.description && (
+        <p className="text-sm text-slate-500">{field.description}</p>
+      )}
 
-      <input type="date" className="w-full rounded-lg border border-slate-300 px-3 py-2" />
+      <input
+        type="date"
+        value={(value as string) ?? ""}
+        min={field.minDate}
+        max={field.maxDate}
+        onChange={(event) => onChange(event.target.value)}
+        className={`w-full rounded-lg border px-3 py-2 ${
+          error ? "border-red-500" : "border-slate-300"
+        }`}
+      />
+
+      {error && <p className="text-sm text-red-500">{error}</p>}
     </div>
   );
 };

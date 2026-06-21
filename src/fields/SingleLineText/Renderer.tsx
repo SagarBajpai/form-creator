@@ -1,10 +1,11 @@
-import type { SingleLineTextField } from "../../types/field.types";
+import type { FieldRendererProps, SingleLineTextField } from "../../types/field.types";
 
-export interface SingleLineTextRendererProps {
-  field: SingleLineTextField;
-}
-
-export const SingleLineTextRenderer = ({ field }: SingleLineTextRendererProps) => {
+export const SingleLineTextRenderer = ({
+  field,
+  value,
+  onChange,
+  error,
+}: FieldRendererProps<SingleLineTextField>) => {
   return (
     <div className="space-y-2">
       <label className="block text-sm font-medium">
@@ -16,9 +17,17 @@ export const SingleLineTextRenderer = ({ field }: SingleLineTextRendererProps) =
 
       <input
         type="text"
+        value={(value as string) ?? ""}
+        onChange={(event) => {
+          onChange(event.target.value);
+        }}
         placeholder={field.placeholder}
-        className="w-full rounded-lg border border-slate-300 px-3 py-2"
+        className={`w-full rounded-lg border px-3 py-2 ${
+          error ? "border-red-500 focus:border-red-500" : "border-slate-300"
+        }`}
       />
+
+      {error && <p className="text-sm text-red-500">{error}</p>}
     </div>
   );
 };

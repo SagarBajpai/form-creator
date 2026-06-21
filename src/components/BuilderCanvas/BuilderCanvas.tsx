@@ -1,13 +1,37 @@
+import { useEffect, useRef } from "react";
 import { FIELD_METADATA } from "../../constants/fieldLabels";
 import type { Field } from "../../types/field.types";
+import { X } from "lucide-react";
 
 export interface BuilderCanvasProps {
   fields: Field[];
   selectedFieldId: string | null;
   onSelectField: (fieldId: string) => void;
+  onDeleteField: (fieldId: string) => void;
 }
 
-export const BuilderCanvas = ({ fields, selectedFieldId, onSelectField }: BuilderCanvasProps) => {
+export const BuilderCanvas = ({
+  fields,
+  selectedFieldId,
+  onSelectField,
+  onDeleteField,
+}: BuilderCanvasProps) => {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onSelectField(null);
+      }
+    };
+
+    document.addEventListener("keydown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("keydown", handleClickOutside);
+    };
+  }, [onSelectField]);
+
   if (fields.length === 0) {
     return (
       <main className="p-6">
@@ -23,7 +47,7 @@ export const BuilderCanvas = ({ fields, selectedFieldId, onSelectField }: Builde
   }
 
   return (
-    <main className="rounded-xl bg-white shadow-sm">
+    <main className="rounded-xl bg-white shadow-sm" ref={ref}>
       <div className="mx-auto max-w-3xl space-y-4 p-6">
         {fields.map((field) => {
           const isSelected = selectedFieldId === field.id;
@@ -33,6 +57,7 @@ export const BuilderCanvas = ({ fields, selectedFieldId, onSelectField }: Builde
               type="button"
               onClick={() => onSelectField(field.id)}
               className={`
+          relative
           w-full
           rounded-xl
           border
@@ -53,6 +78,13 @@ export const BuilderCanvas = ({ fields, selectedFieldId, onSelectField }: Builde
                 <span className="rounded-full bg-slate-100 px-2 py-1 text-xs text-slate-600">
                   {FIELD_METADATA[field.type].name}
                 </span>
+                <button
+                  type="button"
+                  onClick={() => onDeleteField(field.id)}
+                  className="absolute right-1 top-1 text-slate-400 transition hover:bg-slate-100 hover:text-red-500 cursor-pointer"
+                >
+                  <X className="h-4 w-4" />
+                </button>
               </div>
             </button>
           );
