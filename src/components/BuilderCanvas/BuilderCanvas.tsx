@@ -98,13 +98,12 @@ export const BuilderCanvas = ({
                         <h3 className="font-medium text-slate-900">
                           {field.label}
                         </h3>
-                        <p className="mt-1 text-xs text-slate-400">
-                          {field.key}
-                        </p>
+                        <span className="rounded-full bg-slate-100 px-2 py-1 text-xs text-slate-600">
+                          {FIELD_METADATA[field.type].name}
+                        </span>
                       </div>
-                      <span className="rounded-full bg-slate-100 px-2 py-1 text-xs text-slate-600">
-                        {FIELD_METADATA[field.type].name}
-                      </span>
+
+                      <p className="mt-1 text-xs text-slate-400">{field.key}</p>
                       <div
                         onClick={() => onDeleteField(field.id)}
                         className="absolute right-1 top-1 text-slate-400 transition hover:bg-slate-100 hover:text-red-500 cursor-pointer"

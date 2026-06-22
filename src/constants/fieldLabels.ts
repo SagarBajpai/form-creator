@@ -20,7 +20,7 @@ export interface FieldMetadata {
 
 export const FIELD_METADATA: Record<FieldType, FieldMetadata> = {
   single_line_text: {
-    name: "Single Line Text",
+    name: "Text",
     icon: Type,
   },
 
