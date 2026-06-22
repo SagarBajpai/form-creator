@@ -5,7 +5,9 @@ import type {
 } from "../types/condition.types";
 
 const normalizeValue = (value: unknown): string => {
-  return String(value ?? "").trim();
+  return String(value ?? "")
+    .trim()
+    .toLowerCase();
 };
 
 const evaluateCondition = (
