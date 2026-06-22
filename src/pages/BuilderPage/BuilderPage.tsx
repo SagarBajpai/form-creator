@@ -2,7 +2,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { BuilderCanvas } from "../../components/BuilderCanvas";
 import { BuilderProperties } from "../../components/BuilderProperties";
 import { BuilderSidebar } from "../../components/BuilderSidebar";
-import { useBuilder, type IUseBuilder } from "../../hooks/useBuilder";
+import { useBuilder } from "../../hooks/useBuilder";
 import { useTemplates } from "../../hooks/useTemplates";
 import { useTemplatePersistence } from "../../hooks/useTemplatePersistence";
 import { useToast } from "../../hooks/useToast";
@@ -25,6 +25,12 @@ const BuilderPage = () => {
     });
   };
 
+  const handlePreview = () => {
+    saveFields(builder.fields);
+
+    navigate(`/templates/${template.id}/preview`);
+  };
+
   return (
     <div className="h-screen">
       <header className="flex items-center justify-between border-b bg-white px-6 py-4">
@@ -44,9 +50,7 @@ const BuilderPage = () => {
           </button>
           <button
             type="button"
-            onClick={() => {
-              navigate(`/templates/${template.id}/preview`);
-            }}
+            onClick={handlePreview}
             className="border border-slate-500 hover:bg-gray-100 rounded-lg px-4 py-2 cursor-pointer hover:bg-gray-100"
           >
             Preview
