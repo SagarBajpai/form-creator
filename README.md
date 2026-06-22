@@ -458,3 +458,34 @@ npm run preview
 - PDF Export
 - Strong Type Safety
 - Fully Client-Side Implementation
+
+### Generate a New Field
+
+Use the field generator to scaffold a new field type:
+
+```bash
+npm run generate-field Rating
+```
+
+This creates:
+
+```txt
+src/fields/Rating
+├── Renderer.tsx
+├── Settings.tsx
+├── definition.ts
+├── types.ts
+└── index.ts
+```
+
+After generation:
+
+1. Register the field definition in `fieldRegistry.ts`
+2. Add field metadata entry in `FIELD_METADATA`
+3. Implement field-specific renderer and settings logic
+
+This significantly reduces the boilerplate required when introducing new field types.
+
+```
+
+```
