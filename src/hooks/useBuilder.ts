@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { getFieldDefinition } from "../registry/fieldRegistry";
 import type { Field, FieldType, FieldUpdates } from "../types/field.types";
 import { generateFieldKey } from "../utils/generateFieldKey";
+import { arrayMove } from "@dnd-kit/sortable";
 
 export const useBuilder = (initialFields?: Field[]) => {
   const [fields, setFields] = useState<Field[]>(() => initialFields ?? []);
@@ -10,7 +11,8 @@ export const useBuilder = (initialFields?: Field[]) => {
   const [selectedFieldId, setSelectedFieldId] = useState<string | null>(null);
 
   const selectedField = useMemo(() => {
-    const matchingField = fields.find((field) => field.id === selectedFieldId) ?? null;
+    const matchingField =
+      fields.find((field) => field.id === selectedFieldId) ?? null;
 
     return matchingField;
   }, [fields, selectedFieldId]);
@@ -54,7 +56,9 @@ export const useBuilder = (initialFields?: Field[]) => {
 
   const deleteField = (fieldId: string) => {
     setFields((previousFields) => {
-      const updatedFields = previousFields.filter((field) => field.id !== fieldId);
+      const updatedFields = previousFields.filter(
+        (field) => field.id !== fieldId,
+      );
 
       return updatedFields;
     });
@@ -64,6 +68,20 @@ export const useBuilder = (initialFields?: Field[]) => {
     if (isSelectedField) {
       setSelectedFieldId(null);
     }
+  };
+
+  const reorderFields = (activeId: string, overId: string) => {
+    setFields((previous) => {
+      const oldIndex = previous.findIndex((field) => field.id === activeId);
+
+      const newIndex = previous.findIndex((field) => field.id === overId);
+
+      if (oldIndex === -1 || newIndex === -1) {
+        return previous;
+      }
+
+      return arrayMove(previous, oldIndex, newIndex);
+    });
   };
 
   return {
@@ -76,6 +94,10 @@ export const useBuilder = (initialFields?: Field[]) => {
     deleteField,
     updateField,
 
+    reorderFields,
+
     setSelectedFieldId,
   };
 };
+
+export type IUseBuilder = ReturnType<typeof useBuilder>;

@@ -2,7 +2,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { BuilderCanvas } from "../../components/BuilderCanvas";
 import { BuilderProperties } from "../../components/BuilderProperties";
 import { BuilderSidebar } from "../../components/BuilderSidebar";
-import { useBuilder } from "../../hooks/useBuilder";
+import { useBuilder, type IUseBuilder } from "../../hooks/useBuilder";
 import { useTemplates } from "../../hooks/useTemplates";
 import { useTemplatePersistence } from "../../hooks/useTemplatePersistence";
 
@@ -53,6 +53,7 @@ const BuilderPage = () => {
       <div className="grid h-[calc(100vh-73px)] grid-cols-[260px_1fr_340px] gap-6 p-6">
         <BuilderSidebar onAddField={builder.addField} />
         <BuilderCanvas
+          builder={builder}
           fields={builder.fields}
           selectedFieldId={builder.selectedFieldId}
           onSelectField={builder.setSelectedFieldId}
