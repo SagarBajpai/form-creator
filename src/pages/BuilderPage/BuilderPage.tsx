@@ -5,6 +5,8 @@ import { BuilderSidebar } from "../../components/BuilderSidebar";
 import { useBuilder, type IUseBuilder } from "../../hooks/useBuilder";
 import { useTemplates } from "../../hooks/useTemplates";
 import { useTemplatePersistence } from "../../hooks/useTemplatePersistence";
+import { useToast } from "../../hooks/useToast";
+import { Toast } from "../../components/Toast";
 
 const BuilderPage = () => {
   const { templateId } = useParams();
@@ -14,6 +16,14 @@ const BuilderPage = () => {
   const initialFields = template?.fields ?? [];
   const builder = useBuilder(initialFields);
   const { saveFields } = useTemplatePersistence(templateId ?? "");
+  const { toastMessage, showToast } = useToast();
+
+  const handleSave = () => {
+    saveFields(builder.fields);
+    showToast({
+      message: "Template saved successfully",
+    });
+  };
 
   return (
     <div className="h-screen">
@@ -43,7 +53,7 @@ const BuilderPage = () => {
           </button>
           <button
             type="button"
-            onClick={() => saveFields(builder.fields)}
+            onClick={handleSave}
             className="rounded-lg bg-slate-900 px-4 py-2 text-white transition-colors hover:bg-slate-800 cursor-pointer w-18"
           >
             Save
@@ -66,6 +76,7 @@ const BuilderPage = () => {
           onDeleteField={builder.deleteField}
         />
       </div>
+      {toastMessage && <Toast message={toastMessage} variant="success" />}
     </div>
   );
 };
