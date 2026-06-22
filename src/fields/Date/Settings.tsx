@@ -6,11 +6,17 @@ type DateSettingsProps = Omit<FieldSettingsProps, "field"> & {
   field: DateField;
 };
 
-export const DateSettings = ({ field, fields, onUpdateField }: DateSettingsProps) => {
+export const DateSettings = ({
+  field,
+  fields,
+  onUpdateField,
+}: DateSettingsProps) => {
   return (
     <div className="space-y-5">
       <div>
-        <label className="mb-2 block text-sm font-medium text-slate-700">Label</label>
+        <label className="mb-2 block text-sm font-medium text-slate-700">
+          Label
+        </label>
         <input
           value={field.label}
           onChange={(event) => {
@@ -27,7 +33,9 @@ export const DateSettings = ({ field, fields, onUpdateField }: DateSettingsProps
         </h3>
       </div>
       <div>
-        <label className="mb-2 block text-sm font-medium text-slate-700">Description</label>
+        <label className="mb-2 block text-sm font-medium text-slate-700">
+          Description
+        </label>
         <textarea
           value={field.description ?? ""}
           onChange={(event) => {
@@ -67,9 +75,24 @@ export const DateSettings = ({ field, fields, onUpdateField }: DateSettingsProps
         </label>
       </div>
 
+      <label className="flex items-center gap-3 text-sm font-medium text-slate-700">
+        <input
+          type="checkbox"
+          checked={field.prefillToday ?? false}
+          onChange={(event) => {
+            onUpdateField(field.id, {
+              prefillToday: event.target.checked,
+            });
+          }}
+        />
+        Prefill today's date
+      </label>
+
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="mb-2 block text-sm font-medium text-slate-700">Min Date</label>
+          <label className="mb-2 block text-sm font-medium text-slate-700">
+            Min Date
+          </label>
           <input
             type="date"
             value={field.minDate ?? ""}
@@ -83,7 +106,9 @@ export const DateSettings = ({ field, fields, onUpdateField }: DateSettingsProps
           />
         </div>
         <div>
-          <label className="mb-2 block text-sm font-medium text-slate-700">Max Date</label>
+          <label className="mb-2 block text-sm font-medium text-slate-700">
+            Max Date
+          </label>
           <input
             type="date"
             value={field.maxDate ?? ""}
@@ -97,7 +122,11 @@ export const DateSettings = ({ field, fields, onUpdateField }: DateSettingsProps
           />
         </div>
       </div>
-      <ConditionsSection field={field} fields={fields} onUpdateField={onUpdateField} />
+      <ConditionsSection
+        field={field}
+        fields={fields}
+        onUpdateField={onUpdateField}
+      />
     </div>
   );
 };

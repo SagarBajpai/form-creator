@@ -6,6 +6,13 @@ export const DateRenderer = ({
   onChange,
   error,
 }: FieldRendererProps<DateField>) => {
+  const inputValue =
+    typeof value === "string"
+      ? value
+      : field.prefillToday
+        ? new Date().toISOString().split("T")[0]
+        : "";
+
   return (
     <div className="space-y-2">
       <label className="block text-sm font-medium">
@@ -19,7 +26,7 @@ export const DateRenderer = ({
 
       <input
         type="date"
-        value={(value as string) ?? ""}
+        value={inputValue}
         min={field.minDate}
         max={field.maxDate}
         onChange={(event) => onChange(event.target.value)}
