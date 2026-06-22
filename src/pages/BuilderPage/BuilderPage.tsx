@@ -27,6 +27,13 @@ const BuilderPage = () => {
         <div className="flex gap-2">
           <button
             type="button"
+            onClick={() => navigate(`/templates/${templateId}/responses`)}
+            className="rounded-lg border px-4 py-2"
+          >
+            Responses
+          </button>
+          <button
+            type="button"
             onClick={() => {
               navigate(`/templates/${template.id}/preview`);
             }}

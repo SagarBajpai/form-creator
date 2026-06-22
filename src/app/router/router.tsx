@@ -5,6 +5,7 @@ import TemplatesPage from "../../pages/TemplatesPage/TemplatesPage";
 import BuilderPage from "../../pages/BuilderPage/BuilderPage";
 import { FillPage } from "../../pages/FillPage/FillPage";
 import { ResponsesPage } from "../../pages/ResponsesPage/ResponsesPage";
+import { ResponseDetailsPage } from "../../pages/ResponseDetailsPage/ResponseDetailsPage";
 
 export const router = createBrowserRouter([
   {
@@ -22,5 +23,9 @@ export const router = createBrowserRouter([
   {
     path: "/templates/:templateId/responses",
     element: <ResponsesPage />,
+  },
+  {
+    path: "/templates/:templateId/responses/:responseId",
+    element: <ResponseDetailsPage />,
   },
 ]);
