@@ -4,6 +4,7 @@ import { getFieldDefinition } from "../../registry/fieldRegistry";
 import { useState } from "react";
 import { evaluateFieldState } from "../../utils/evaluateFieldConditions";
 import { validateField } from "../../utils/validateField";
+import { calculateFieldValue } from "../../utils/calculateFieldValue";
 
 export const FillPage = () => {
   const navigate = useNavigate();
@@ -22,7 +23,6 @@ export const FillPage = () => {
     const nextErrors: Record<string, string> = {};
 
     template.fields.forEach((field) => {
-      console.log(field, responses[field.id]);
       const error = validateField(field, responses[field.id]);
       if (error) {
         nextErrors[field.id] = error;
@@ -70,9 +70,13 @@ export const FillPage = () => {
             const Renderer = definition.Renderer;
             const runtimeState = evaluateFieldState(field, responses);
 
-            if (!runtimeState.visible) {
-              return null;
+            if (!runtimeState.visible) return null;
+
+            let fieldValue = responses[field.id];
+            if (field.type === "calculation") {
+              fieldValue = calculateFieldValue(field, responses);
             }
+
             return (
               <div
                 key={field.id}
@@ -84,7 +88,7 @@ export const FillPage = () => {
                     required: runtimeState.required,
                   }}
                   mode="preview"
-                  value={responses[field.id]}
+                  value={fieldValue}
                   error={errors[field.id]}
                   onChange={(value) => updateResponse(field.id, value)}
                 />

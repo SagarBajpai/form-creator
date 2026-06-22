@@ -7,6 +7,7 @@ import { singleSelectDefinition } from "../fields/SingleSelect";
 import { multiSelectDefinition } from "../fields/MultiSelect";
 import { fileUploadDefinition } from "../fields/FileUpload";
 import { sectionHeaderDefinition } from "../fields/SectionHeader/definition";
+import { calculationDefinition } from "../fields/Calculation/definition";
 
 export const fieldRegistry = {
   section_header: sectionHeaderDefinition,
@@ -17,6 +18,7 @@ export const fieldRegistry = {
   single_select: singleSelectDefinition,
   multi_select: multiSelectDefinition,
   file_upload: fileUploadDefinition,
+  calculation: calculationDefinition,
 } satisfies Partial<Record<FieldType, FieldDefinition>>;
 
 export const getFieldDefinition = (type: FieldType): FieldDefinition => {

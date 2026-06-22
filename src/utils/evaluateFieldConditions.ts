@@ -1,48 +1,40 @@
 import type { Field } from "../types/field.types";
-import type { FieldCondition, RuntimeFieldState } from "../types/condition.types";
+import type {
+  FieldCondition,
+  RuntimeFieldState,
+} from "../types/condition.types";
 
-const evaluateCondition = (condition: FieldCondition, fieldValue: unknown): boolean => {
+const normalizeValue = (value: unknown): string => {
+  return String(value ?? "").trim();
+};
+
+const evaluateCondition = (
+  condition: FieldCondition,
+  fieldValue: unknown,
+): boolean => {
   switch (condition.operator) {
     case "equals":
-      return fieldValue === condition.value;
+      return normalizeValue(fieldValue) === normalizeValue(condition.value);
 
     case "not_equals":
-      return fieldValue !== condition.value;
+      return normalizeValue(fieldValue) !== normalizeValue(condition.value);
 
     case "contains":
-      return (
-        typeof fieldValue === "string" &&
-        typeof condition.value === "string" &&
-        fieldValue.includes(condition.value)
-      );
+      return normalizeValue(fieldValue)
+        .toLowerCase()
+        .includes(normalizeValue(condition.value).toLowerCase());
 
     case "greater_than":
-      return (
-        typeof fieldValue === "number" &&
-        typeof condition.value === "number" &&
-        fieldValue > condition.value
-      );
+      return Number(fieldValue) > Number(condition.value);
 
     case "less_than":
-      return (
-        typeof fieldValue === "number" &&
-        typeof condition.value === "number" &&
-        fieldValue < condition.value
-      );
+      return Number(fieldValue) < Number(condition.value);
 
     case "before":
-      return (
-        typeof fieldValue === "string" &&
-        typeof condition.value === "string" &&
-        fieldValue < condition.value
-      );
+      return normalizeValue(fieldValue) < normalizeValue(condition.value);
 
     case "after":
-      return (
-        typeof fieldValue === "string" &&
-        typeof condition.value === "string" &&
-        fieldValue > condition.value
-      );
+      return normalizeValue(fieldValue) > normalizeValue(condition.value);
 
     case "contains_any":
       return (
