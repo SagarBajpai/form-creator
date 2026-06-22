@@ -6,11 +6,17 @@ type NumberSettingsProps = Omit<FieldSettingsProps, "field"> & {
   field: NumberField;
 };
 
-export const NumberSettings = ({ field, fields, onUpdateField }: NumberSettingsProps) => {
+export const NumberSettings = ({
+  field,
+  fields,
+  onUpdateField,
+}: NumberSettingsProps) => {
   return (
     <div className="space-y-5">
       <div>
-        <label className="mb-2 block text-sm font-medium text-slate-700">Label</label>
+        <label className="mb-2 block text-sm font-medium text-slate-700">
+          Label
+        </label>
         <input
           value={field.label}
           onChange={(event) => {
@@ -29,7 +35,9 @@ export const NumberSettings = ({ field, fields, onUpdateField }: NumberSettingsP
       </div>
 
       <div>
-        <label className="mb-2 block text-sm font-medium text-slate-700">Placeholder</label>
+        <label className="mb-2 block text-sm font-medium text-slate-700">
+          Placeholder
+        </label>
 
         <input
           value={field.placeholder ?? ""}
@@ -43,7 +51,9 @@ export const NumberSettings = ({ field, fields, onUpdateField }: NumberSettingsP
       </div>
 
       <div>
-        <label className="mb-2 block text-sm font-medium text-slate-700">Description</label>
+        <label className="mb-2 block text-sm font-medium text-slate-700">
+          Description
+        </label>
 
         <textarea
           value={field.description ?? ""}
@@ -86,7 +96,9 @@ export const NumberSettings = ({ field, fields, onUpdateField }: NumberSettingsP
 
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="mb-2 block text-sm font-medium text-slate-700">Min value</label>
+          <label className="mb-2 block text-sm font-medium text-slate-700">
+            Min value
+          </label>
           <input
             type="number"
             value={field.min ?? ""}
@@ -100,7 +112,9 @@ export const NumberSettings = ({ field, fields, onUpdateField }: NumberSettingsP
           />
         </div>
         <div>
-          <label className="mb-2 block text-sm font-medium text-slate-700">Max value</label>
+          <label className="mb-2 block text-sm font-medium text-slate-700">
+            Max value
+          </label>
           <input
             type="number"
             value={field.max ?? ""}
@@ -122,13 +136,18 @@ export const NumberSettings = ({ field, fields, onUpdateField }: NumberSettingsP
         <input
           type="number"
           min={0}
-          max={2}
+          max={4}
           value={field.decimalPlaces ?? ""}
           onChange={(event) => {
             const value = event.target.value;
+            const numValue = +value;
+
+            if (numValue < 0 || numValue > 4) {
+              return;
+            }
 
             onUpdateField(field.id, {
-              decimalPlaces: value === "" ? undefined : Number(value),
+              decimalPlaces: value === "" ? undefined : numValue,
             });
           }}
           className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
@@ -136,7 +155,9 @@ export const NumberSettings = ({ field, fields, onUpdateField }: NumberSettingsP
       </div>
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="mb-2 block text-sm font-medium text-slate-700">Prefix</label>
+          <label className="mb-2 block text-sm font-medium text-slate-700">
+            Prefix
+          </label>
           <input
             value={field.prefix ?? ""}
             onChange={(event) => {
@@ -148,7 +169,9 @@ export const NumberSettings = ({ field, fields, onUpdateField }: NumberSettingsP
           />
         </div>
         <div>
-          <label className="mb-2 block text-sm font-medium text-slate-700">Suffix</label>
+          <label className="mb-2 block text-sm font-medium text-slate-700">
+            Suffix
+          </label>
           <input
             value={field.suffix ?? ""}
             onChange={(event) => {
@@ -161,7 +184,11 @@ export const NumberSettings = ({ field, fields, onUpdateField }: NumberSettingsP
         </div>
       </div>
 
-      <ConditionsSection field={field} fields={fields} onUpdateField={onUpdateField} />
+      <ConditionsSection
+        field={field}
+        fields={fields}
+        onUpdateField={onUpdateField}
+      />
     </div>
   );
 };
