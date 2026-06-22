@@ -5,6 +5,8 @@ import { useState } from "react";
 import { evaluateFieldState } from "../../utils/evaluateFieldConditions";
 import { validateField } from "../../utils/validateField";
 import { calculateFieldValue } from "../../utils/calculateFieldValue";
+import { nanoid } from "nanoid";
+import type { FieldValue } from "../../types/response.types";
 
 export const FillPage = () => {
   const navigate = useNavigate();
@@ -35,11 +37,39 @@ export const FillPage = () => {
   const handleSubmit = () => {
     const nextErrors = validate();
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) {
-      return;
-    }
+
+    if (Object.keys(nextErrors).length > 0) return;
+
+    const submittedValues: Record<string, FieldValue> = {};
+
+    template.fields.forEach((field) => {
+      const runtimeState = evaluateFieldState(field, responses);
+
+      if (!runtimeState.visible) {
+        return;
+      }
+
+      let fieldValue = responses[field.id];
+
+      if (field.type === "calculation") {
+        fieldValue = calculateFieldValue(field, responses);
+      }
+
+      submittedValues[field.id] = (fieldValue as FieldValue) ?? null;
+    });
+
+    const responseToSave = {
+      id: nanoid(),
+      templateId: template.id,
+      submittedAt: new Date().toISOString(),
+      values: submittedValues,
+    };
+
+    storage.saveResponse(responseToSave);
+
+    console.log(responseToSave);
+
     alert("Form submitted successfully");
-    console.log(responses);
   };
 
   const template = templateId ? storage.getTemplateById(templateId) : undefined;
