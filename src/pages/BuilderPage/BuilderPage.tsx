@@ -50,7 +50,13 @@ const BuilderPage = () => {
           </button>
           <button
             type="button"
-            onClick={() => navigate(`/templates/${templateId}/responses`)}
+            onClick={() => {
+              navigate(`/templates/${template.id}/responses`, {
+                state: {
+                  from: `/templates/${template.id}/builder`,
+                },
+              });
+            }}
             className="rounded-lg border px-4 py-2 cursor-pointer"
           >
             Responses

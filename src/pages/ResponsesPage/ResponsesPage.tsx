@@ -1,10 +1,14 @@
 import { useNavigate, useParams } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { storage } from "../../storage/localStorage";
 import { useState } from "react";
 
 export const ResponsesPage = () => {
   const navigate = useNavigate();
   const { templateId } = useParams();
+  const location = useLocation();
+
+  const backPath = location.state?.from ?? "/";
 
   const template = templateId ? storage.getTemplateById(templateId) : undefined;
 
@@ -38,7 +42,7 @@ export const ResponsesPage = () => {
 
         <button
           type="button"
-          onClick={() => navigate(-1)}
+          onClick={() => navigate(backPath)}
           className="rounded-lg border px-4 py-2 cursor-pointer"
         >
           Back

@@ -89,7 +89,11 @@ const TemplatesPage = () => {
                   <button
                     type="button"
                     onClick={() =>
-                      navigate(`/templates/${template.id}/responses`)
+                      navigate(`/templates/${template.id}/responses`, {
+                        state: {
+                          from: "/",
+                        },
+                      })
                     }
                     className="rounded border px-4 py-2 cursor-pointer"
                   >
