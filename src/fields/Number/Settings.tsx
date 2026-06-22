@@ -130,7 +130,7 @@ export const NumberSettings = ({
       </div>
       <div>
         <label className="mb-2 block text-sm font-medium text-slate-700">
-          Decimal Places (0-2)
+          Decimal Places (0-4)
         </label>
 
         <input

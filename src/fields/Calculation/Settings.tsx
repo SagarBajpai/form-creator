@@ -17,7 +17,9 @@ export const CalculationSettings = ({
   return (
     <div className="space-y-5">
       <div>
-        <label className="mb-2 block text-sm font-medium">Label</label>
+        <label className="mb-2 block text-sm font-medium text-slate-700">
+          Label
+        </label>
 
         <input
           value={field.label}
@@ -27,12 +29,12 @@ export const CalculationSettings = ({
               label: event.target.value,
             })
           }
-          className="w-full rounded-lg border px-3 py-2"
+          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
         />
       </div>
 
       <div>
-        <label className="mb-2 block text-sm font-medium">
+        <label className="mb-2 block text-sm font-medium text-slate-700">
           Aggregation Type
         </label>
 
@@ -44,7 +46,7 @@ export const CalculationSettings = ({
                 .value as CalculationField["aggregationType"],
             })
           }
-          className="w-full rounded-lg border px-3 py-2"
+          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
         >
           <option value="sum">Sum</option>
           <option value="average">Average</option>
@@ -54,26 +56,42 @@ export const CalculationSettings = ({
       </div>
 
       <div>
-        <label className="mb-2 block text-sm font-medium">Decimal Places</label>
+        <label className="mb-2 block text-sm font-medium text-slate-700">
+          Decimal Places (0-4)
+        </label>
 
         <input
           type="number"
-          value={field.decimalPlaces ?? 0}
-          onChange={(event) =>
+          min={0}
+          max={4}
+          value={field.decimalPlaces ?? ""}
+          onChange={(event) => {
+            const value = event.target.value;
+            const numValue = +value;
+
+            if (numValue < 0 || numValue > 4) {
+              return;
+            }
+
             onUpdateField(field.id, {
-              decimalPlaces: Number(event.target.value),
-            })
-          }
-          className="w-full rounded-lg border px-3 py-2"
+              decimalPlaces: value === "" ? undefined : numValue,
+            });
+          }}
+          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
         />
       </div>
 
       <div>
-        <label className="mb-2 block text-sm font-medium">Source Fields</label>
+        <label className="mb-2 block text-sm font-medium text-slate-700">
+          Source Fields
+        </label>
 
         <div className="space-y-2">
           {numberFields.map((numberField) => (
-            <label key={numberField.id} className="flex items-center gap-2">
+            <label
+              key={numberField.id}
+              className="flex items-center gap-2 text-sm font-medium text-slate-700"
+            >
               <input
                 type="checkbox"
                 checked={field.sourceFieldIds.includes(numberField.id)}
