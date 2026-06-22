@@ -7,7 +7,7 @@ import {
 } from "@dnd-kit/sortable";
 import { FIELD_METADATA } from "../../constants/fieldLabels";
 import type { Field } from "../../types/field.types";
-import { GripVertical, X } from "lucide-react";
+import { X } from "lucide-react";
 import type { IUseBuilder } from "../../hooks/useBuilder";
 import { SortableField } from "../SortableField/SortableField";
 
@@ -105,13 +105,12 @@ export const BuilderCanvas = ({
                       <span className="rounded-full bg-slate-100 px-2 py-1 text-xs text-slate-600">
                         {FIELD_METADATA[field.type].name}
                       </span>
-                      <button
-                        type="button"
+                      <div
                         onClick={() => onDeleteField(field.id)}
                         className="absolute right-1 top-1 text-slate-400 transition hover:bg-slate-100 hover:text-red-500 cursor-pointer"
                       >
                         <X className="h-4 w-4" />
-                      </button>
+                      </div>
                     </div>
                   </button>
                 </SortableField>

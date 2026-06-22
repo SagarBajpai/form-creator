@@ -4,7 +4,9 @@ import { storage } from "../storage/localStorage";
 import type { FormTemplate } from "../types/template.types";
 
 export const useTemplates = () => {
-  const [templates, setTemplates] = useState<FormTemplate[]>(() => storage.getTemplates());
+  const [templates, setTemplates] = useState<FormTemplate[]>(() =>
+    storage.getTemplates(),
+  );
 
   const reloadTemplates = useCallback(() => {
     setTemplates(storage.getTemplates());
@@ -31,6 +33,8 @@ export const useTemplates = () => {
   const deleteTemplate = useCallback(
     (templateId: string) => {
       storage.deleteTemplate(templateId);
+
+      storage.deleteResponsesByTemplateId(templateId);
 
       reloadTemplates();
     },

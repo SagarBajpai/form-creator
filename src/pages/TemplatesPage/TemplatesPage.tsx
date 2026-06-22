@@ -25,6 +25,18 @@ const TemplatesPage = () => {
     navigate(`/templates/${templateId}/builder`);
   };
 
+  const handleDelete = (template: FormTemplate) => {
+    const confirmed = window.confirm(
+      "Delete this template and all associated responses?",
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    deleteTemplate(template.id);
+  };
+
   return (
     <div className="mx-auto max-w-6xl p-6">
       <div className="mb-8 flex items-center justify-between">
@@ -85,7 +97,7 @@ const TemplatesPage = () => {
                   </button>
                   <button
                     type="button"
-                    onClick={() => deleteTemplate(template.id)}
+                    onClick={() => handleDelete(template)}
                     className="rounded border px-3 py-1 cursor-pointer"
                   >
                     Delete

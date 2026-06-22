@@ -38,7 +38,7 @@ export const ResponsesPage = () => {
 
         <button
           type="button"
-          onClick={() => navigate(`/templates/${template.id}/builder`)}
+          onClick={() => navigate(-1)}
           className="rounded-lg border px-4 py-2 cursor-pointer"
         >
           Back

@@ -105,4 +105,17 @@ export const storage = {
       JSON.stringify(updatedResponses),
     );
   },
+
+  deleteResponsesByTemplateId(templateId: string) {
+    const responses = this.getResponses();
+
+    const filteredResponses = responses.filter(
+      (response) => response.templateId !== templateId,
+    );
+
+    localStorage.setItem(
+      STORAGE_KEYS.responses,
+      JSON.stringify(filteredResponses),
+    );
+  },
 };
