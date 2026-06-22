@@ -20,42 +20,52 @@ export const ResponseDetailsPage = () => {
 
   return (
     <div className="mx-auto max-w-4xl p-6">
-      <div className="mb-6 flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold">{template.title}</h1>
+      <div className="mb-6 flex items-center justify-between no-print">
+        <div className="flex gap-2 ml-auto">
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="rounded-lg bg-black px-4 py-2 text-white cursor-pointer"
+          >
+            Download PDF
+          </button>
 
-          <p className="text-sm text-slate-500">
-            Submitted on {new Date(response.submittedAt).toLocaleString()}
-          </p>
+          <button
+            type="button"
+            onClick={() => navigate(`/templates/${template.id}/responses`)}
+            className="rounded-lg border px-4 py-2"
+          >
+            Back
+          </button>
         </div>
-
-        <button
-          type="button"
-          onClick={() => navigate(`/templates/${template.id}/responses`)}
-          className="rounded-lg border px-4 py-2"
-        >
-          Back
-        </button>
       </div>
 
-      <div className="space-y-4">
-        {template.fields.map((field) => {
-          const value = response.values[field.id];
+      <div id="pdf-content">
+        <h1 className="mb-2 text-3xl font-bold">{template.title}</h1>
 
-          if (value === undefined || value === null) {
-            return null;
-          }
+        <p className="mb-6 text-slate-500">
+          Submitted on {new Date(response.submittedAt).toLocaleString()}
+        </p>
 
-          return (
-            <div key={field.id} className="rounded-xl border bg-white p-4">
-              <div className="mb-1 text-sm font-medium">{field.label}</div>
+        <div className="space-y-4">
+          {template.fields.map((field) => {
+            const value = response.values[field.id];
 
-              <div className="text-slate-600">
-                {Array.isArray(value) ? JSON.stringify(value) : String(value)}
+            if (value === undefined || value === null) {
+              return null;
+            }
+
+            return (
+              <div key={field.id} className="border-b pb-4">
+                <div className="font-semibold">{field.label}</div>
+
+                <div className="mt-1 text-slate-700">
+                  {Array.isArray(value) ? value.join(", ") : String(value)}
+                </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
     </div>
   );

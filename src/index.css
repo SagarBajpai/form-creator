@@ -1,1 +1,16 @@
 @import "tailwindcss";
+
+@media print {
+  body {
+    background: white;
+  }
+
+  button {
+    display: none !important;
+  }
+
+  #pdf-content {
+    max-width: 100%;
+    padding: 0;
+  }
+}
