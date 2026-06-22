@@ -1,5 +1,7 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { storage } from "../../storage/localStorage";
+import type { FileMetadata } from "../../types/response.types";
+import { formatFileSize } from "../../utils/common";
 
 export const ResponseDetailsPage = () => {
   const navigate = useNavigate();
@@ -13,6 +15,16 @@ export const ResponseDetailsPage = () => {
         .getResponsesByTemplateId(templateId)
         .find((response) => response.id === responseId)
     : undefined;
+
+  const isFileMetadataArray = (value: unknown): value is FileMetadata[] => {
+    return (
+      Array.isArray(value) &&
+      value.length > 0 &&
+      typeof value[0] === "object" &&
+      value[0] !== null &&
+      "name" in value[0]
+    );
+  };
 
   if (!template || !response) {
     return <div>Response not found</div>;
@@ -59,8 +71,29 @@ export const ResponseDetailsPage = () => {
               <div key={field.id} className="border-b pb-4">
                 <div className="font-semibold">{field.label}</div>
 
-                <div className="mt-1 text-slate-700">
-                  {Array.isArray(value) ? value.join(", ") : String(value)}
+                <div className="text-slate-600">
+                  {isFileMetadataArray(value) ? (
+                    <div className="space-y-2">
+                      {value.map((file) => (
+                        <div
+                          key={file.name}
+                          className="flex items-center gap-3 rounded-lg border border-slate-200 p-3"
+                        >
+                          <div>
+                            <div className="font-medium">{file.name}</div>
+
+                            <div className="text-sm text-slate-500">
+                              {formatFileSize(file.size)}
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : Array.isArray(value) ? (
+                    value.join(", ")
+                  ) : (
+                    String(value)
+                  )}
                 </div>
               </div>
             );

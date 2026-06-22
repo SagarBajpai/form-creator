@@ -7,6 +7,7 @@ import type {
   NumberField,
   SingleLineTextField,
 } from "../types/field.types";
+import type { FileMetadata } from "../types/response.types";
 
 export const validateField = (
   field: Field,
@@ -121,7 +122,7 @@ const validateFileUpload = (field: FileUploadField, value: unknown) => {
     return;
   }
 
-  const files = value as File[];
+  const files = value as FileMetadata[];
 
   if (field.maxFiles && files.length > field.maxFiles) {
     return `Maximum ${field.maxFiles} files allowed`;
@@ -138,7 +139,7 @@ const validateFileUpload = (field: FileUploadField, value: unknown) => {
       );
 
       if (!isValidType) {
-        return `Invalid file type`;
+        return "Invalid file type";
       }
     }
   }
