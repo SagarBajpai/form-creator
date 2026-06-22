@@ -2,6 +2,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { storage } from "../../storage/localStorage";
 import type { FileMetadata } from "../../types/response.types";
 import { formatFileSize } from "../../utils/common";
+import { formatFieldValue } from "../../utils/formatFieldValue";
 
 export const ResponseDetailsPage = () => {
   const navigate = useNavigate();
@@ -92,7 +93,7 @@ export const ResponseDetailsPage = () => {
                   ) : Array.isArray(value) ? (
                     value.join(", ")
                   ) : (
-                    String(value)
+                    formatFieldValue(field, value)
                   )}
                 </div>
               </div>

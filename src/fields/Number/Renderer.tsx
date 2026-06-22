@@ -30,15 +30,38 @@ export const NumberRenderer = ({
         <p className="text-sm text-slate-500">{field.description}</p>
       )}
 
-      <input
-        type="number"
-        value={(value as number | undefined) ?? ""}
-        onChange={handleOnChange}
-        placeholder={field.placeholder}
-        className={`w-full rounded-lg border px-3 py-2 ${
-          error ? "border-red-500 focus:border-red-500" : "border-slate-300"
+      <div
+        className={`flex items-center overflow-hidden rounded-lg border ${
+          error ? "border-red-500" : "border-slate-300"
         }`}
-      />
+      >
+        {field.prefix && (
+          <div className="border-r bg-slate-50 px-3 py-2 text-sm text-slate-600">
+            {field.prefix}
+          </div>
+        )}
+
+        <input
+          type="number"
+          value={(value as number | undefined) ?? ""}
+          onChange={handleOnChange}
+          placeholder={field.placeholder}
+          min={field.min}
+          max={field.max}
+          step={
+            field.decimalPlaces !== undefined
+              ? 1 / Math.pow(10, field.decimalPlaces)
+              : "any"
+          }
+          className="flex-1 px-3 py-2 outline-none"
+        />
+
+        {field.suffix && (
+          <div className="border-l bg-slate-50 px-3 py-2 text-sm text-slate-600">
+            {field.suffix}
+          </div>
+        )}
+      </div>
 
       {error && <p className="text-sm text-red-500">{error}</p>}
     </div>
