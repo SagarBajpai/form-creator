@@ -28,7 +28,7 @@ const BuilderPage = () => {
           <button
             type="button"
             onClick={() => navigate(`/templates/${templateId}/responses`)}
-            className="rounded-lg border px-4 py-2"
+            className="rounded-lg border px-4 py-2 cursor-pointer"
           >
             Responses
           </button>

@@ -21,6 +21,12 @@ export const ResponseDetailsPage = () => {
   return (
     <div className="mx-auto max-w-4xl p-6">
       <div className="mb-6 flex items-center justify-between no-print">
+        <div className="flex flex-col">
+          <h1 className="mb-2 text-3xl font-bold">{template.title}</h1>
+          <p className="text-slate-500">
+            Submitted on {new Date(response.submittedAt).toLocaleString()}
+          </p>
+        </div>
         <div className="flex gap-2 ml-auto">
           <button
             type="button"
@@ -41,12 +47,6 @@ export const ResponseDetailsPage = () => {
       </div>
 
       <div id="pdf-content">
-        <h1 className="mb-2 text-3xl font-bold">{template.title}</h1>
-
-        <p className="mb-6 text-slate-500">
-          Submitted on {new Date(response.submittedAt).toLocaleString()}
-        </p>
-
         <div className="space-y-4">
           {template.fields.map((field) => {
             const value = response.values[field.id];

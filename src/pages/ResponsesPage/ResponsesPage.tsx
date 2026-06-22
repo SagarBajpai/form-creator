@@ -1,5 +1,6 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { storage } from "../../storage/localStorage";
+import { useState } from "react";
 
 export const ResponsesPage = () => {
   const navigate = useNavigate();
@@ -7,9 +8,20 @@ export const ResponsesPage = () => {
 
   const template = templateId ? storage.getTemplateById(templateId) : undefined;
 
-  const responses = templateId
-    ? storage.getResponsesByTemplateId(templateId)
-    : [];
+  const [responses, setResponses] = useState(
+    templateId ? storage.getResponsesByTemplateId(templateId) : [],
+  );
+
+  const handleDeleteResponse = (responseId: string) => {
+    const confirmed = window.confirm("Delete this response?");
+    if (!confirmed) return;
+
+    storage.deleteResponse(responseId);
+
+    setResponses((previous) =>
+      previous.filter((response) => response.id !== responseId),
+    );
+  };
 
   if (!template) {
     return <div>Template not found</div>;
@@ -27,7 +39,7 @@ export const ResponsesPage = () => {
         <button
           type="button"
           onClick={() => navigate(`/templates/${template.id}/builder`)}
-          className="rounded-lg border px-4 py-2"
+          className="rounded-lg border px-4 py-2 cursor-pointer"
         >
           Back
         </button>
@@ -53,15 +65,26 @@ export const ResponsesPage = () => {
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() =>
-                  navigate(`/templates/${template.id}/responses/${response.id}`)
-                }
-                className="rounded-lg border px-3 py-2 text-sm cursor-pointer"
-              >
-                View
-              </button>
+              <div className="space-x-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    navigate(
+                      `/templates/${template.id}/responses/${response.id}`,
+                    )
+                  }
+                  className="rounded-lg border px-3 py-2 text-sm cursor-pointer"
+                >
+                  View
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDeleteResponse(response.id)}
+                  className="rounded-lg border border-red-300 px-3 py-2 text-sm text-red-600 hover:bg-red-50 cursor-pointer"
+                >
+                  Delete
+                </button>
+              </div>
             </div>
           </div>
         ))}

@@ -20,7 +20,10 @@ const parseJSON = <T>(value: string | null): T | null => {
 
 export const storage = {
   getTemplates(): FormTemplate[] {
-    return parseJSON<FormTemplate[]>(localStorage.getItem(STORAGE_KEYS.templates)) ?? [];
+    return (
+      parseJSON<FormTemplate[]>(localStorage.getItem(STORAGE_KEYS.templates)) ??
+      []
+    );
   },
 
   saveTemplates(templates: FormTemplate[]): void {
@@ -52,13 +55,18 @@ export const storage = {
   deleteTemplate(templateId: string): void {
     const templates = this.getTemplates();
 
-    const filteredTemplates = templates.filter((template) => template.id !== templateId);
+    const filteredTemplates = templates.filter(
+      (template) => template.id !== templateId,
+    );
 
     this.saveTemplates(filteredTemplates);
   },
 
   getResponses(): FormResponse[] {
-    return parseJSON<FormResponse[]>(localStorage.getItem(STORAGE_KEYS.responses)) ?? [];
+    return (
+      parseJSON<FormResponse[]>(localStorage.getItem(STORAGE_KEYS.responses)) ??
+      []
+    );
   },
 
   saveResponses(responses: FormResponse[]): void {
@@ -83,5 +91,18 @@ export const storage = {
     localStorage.removeItem(STORAGE_KEYS.templates);
 
     localStorage.removeItem(STORAGE_KEYS.responses);
+  },
+
+  deleteResponse(responseId: string) {
+    const responses = this.getResponses();
+
+    const updatedResponses = responses.filter(
+      (response) => response.id !== responseId,
+    );
+
+    localStorage.setItem(
+      STORAGE_KEYS.responses,
+      JSON.stringify(updatedResponses),
+    );
   },
 };
